@@ -1,11 +1,30 @@
-# 비디오 대여 관리 · C# WinForms와 DB CRUD
+<img width="100%" src="https://raw.githubusercontent.com/EddieEom/EddieEom/7623ac8a4d1613e55ea7992ad1c06f1e0c360a4d/assets/projects/rental.svg" alt="Video Rental">
 
-**수업의 기본 CRUD 과제를 확장해, 비동기 처리와 저장 프로시저 등 C#·DB 기본기를 연습한 프로젝트입니다.**
+# 비디오 대여·반납 관리
 
-C# · WinForms · ADO.NET · MSSQL · 저장 프로시저 · async/await · ClosedXML
+고객과 비디오를 등록하고 대여 중인 작품과 반납 이력을 조회하는 Windows 프로그램입니다. 수업의 CRUD 과제에서 시작해 대여 업무와 엑셀 출력까지 확장했습니다.
+
+C# · WinForms · ADO.NET · SQL Server · ClosedXML
+
+[사용 순서](#사용-순서) · [구현 포인트](#구현-포인트) · [실행 환경](#실행-방법) · [전체 프로젝트 ↗](https://github.com/EddieEom/EddieEom/blob/main/PORTFOLIO.md)
 
 <img src="https://raw.githubusercontent.com/EddieEom/EddieEom/main/assets/screenshots/video-rental.jpg" alt="고객·비디오·대여 관리 화면" width="100%"/>
 
+## 사용 순서
+
+**고객 한 명의 대여 주기 따라가기**
+
+1. 고객과 비디오를 각각 등록한 뒤 대여 관리 화면에서 해당 고객과 작품을 찾습니다.
+2. 대여를 등록하고 목록을 다시 조회합니다. 같은 비디오 코드에 반납 전인 대여가 있는지 확인합니다.
+3. 반납을 처리한 뒤 현황과 이력을 비교합니다. 필요한 조회 결과는 Excel로 저장할 수 있습니다.
+
+## 구현 포인트
+
+**지난 대여와 현재 대여를 어떻게 구분할까?**
+
+같은 비디오를 여러 번 대여하면 이력이 여러 줄 남습니다. `IsRentalVideoAsync`는 해당 비디오 코드에서 반납일이 비어 있는 행만 셉니다. 데이터베이스 작업이 끝난 뒤 목록을 갱신하는 과정도 함께 연습했습니다.
+
+[관련 코드 · Rental_management.cs](Video_Program/Rental_management.cs)
 
 ## 이 프로젝트에서 구현한 것
 
